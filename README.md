@@ -87,7 +87,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shaikhyusufdev/Shaikhyusufdev/output/galaga-contribution-graph-dark.svg" />
-    <img src="https://raw.githubusercontent.com/Shaikhyusufdev/Shaikhyusufdev/output/galaga-contribution-graph.svg" width="100%" alt="Galaga Contribution Game" />
+    <img src="https://raw.githubusercontent.com/Shaikhyusufdev/Shaikhyusufdev/output/github-contribution-grid-snake.svg" width="100%" alt="Galaga Contribution Game" />
   </picture>
 </p>
 
