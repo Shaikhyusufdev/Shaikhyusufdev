@@ -1,12 +1,9 @@
-
 name: Generate NOXHUB Arcade
 
 on:
   schedule:
     - cron: "0 */12 * * *"
-
   workflow_dispatch:
-
   push:
     branches:
       - main
@@ -20,20 +17,32 @@ jobs:
     timeout-minutes: 20
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create output folder
+        run: mkdir -p dist
+
       - name: Generate Cyber Snake
         uses: Platane/snk@v3
+        continue-on-error: true
         with:
           github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
       - name: Generate Arcade Games
         uses: abozanona/pacman-contribution-graph@main
+        continue-on-error: true
         with:
           github_user_name: ${{ github.repository_owner }}
-          games: 'pacman,galaga,bomberman,minesweeper'
-          player_style: opportunistic
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: "pacman,galaga,bomberman,minesweeper"
+
+      - name: Show generated files
+        run: ls -la dist
 
       - name: Deploy to Output Branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
